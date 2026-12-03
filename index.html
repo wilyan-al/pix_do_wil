@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Operação Pix do Wil • 36 Anos</title>
+  <meta name="description" content="Evite filas no shopping e erros de tamanho. Mande o seu presente via Pix (valor 100% livre)!" />
+  <meta property="og:title" content="🎂 Operação Pix do Wil • 36 Anos" />
+  <meta property="og:description" content="A vaquinha oficial do meu aniversário. Valor livre, zero burocracia e amizade garantida!" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+
+  <main class="container">
+    <!-- Cabeçalho Principal -->
+    <header class="card hero-card">
+      <div class="pill-badge">🎂 EDIÇÃO DE COLECIONADOR • 36 ANOS</div>
+      <h1>Operação <span>Pix do Wil</span></h1>
+      <p class="lead">
+        Para poupar você de pegar fila no shopping, gastar gasolina e errar o tamanho da minha camiseta, 
+        abri oficialmente a central de presentes. <strong>Valor 100% livre!</strong>
+      </p>
+
+      <div class="countdown-wrapper">
+        <span class="section-mini-label">⏳ CONTAGEM REGRESSIVA PARA 05/12</span>
+        <div id="countdown" class="countdown-grid">
+          <div class="time-box"><span id="days">00</span><small>Dias</small></div>
+          <div class="time-box"><span id="hours">00</span><small>Horas</small></div>
+          <div class="time-box"><span id="minutes">00</span><small>Min</small></div>
+          <div class="time-box"><span id="seconds">00</span><small>Seg</small></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Área do Pix -->
+    <section class="card pix-card">
+      <div class="card-header">
+        <h2>💸 Transferência da Alegria</h2>
+        <span class="tag-free">Valor Livre</span>
+      </div>
+      <p class="muted-text">
+        Mande o que o seu coração (e o limite do banco) permitir. Qualquer quantia já evita que eu te julgue em silêncio.
+      </p>
+
+      <div class="pix-box">
+        <div class="pix-info">
+          <span class="pix-type">CHAVE PIX (E-MAIL)</span>
+          <code id="pix-key">wilyan.al@hotmail.com</code>
+        </div>
+        <button id="copy-btn" class="btn-primary">
+          <span id="copy-icon">📋</span>
+          <span id="copy-text">Copiar Chave Pix</span>
+        </button>
+      </div>
+
+      <div id="toast-msg" class="toast-msg" aria-live="polite">
+        ✅ Chave copiada! Agora abre o app do banco e faz a boa!
+      </div>
+    </section>
+
+    <!-- Termômetro Interativo -->
+    <section class="card meter-card">
+      <h2>📊 Simulador de Consideração</h2>
+      <p class="muted-text">O valor no Pix é livre, mas clique abaixo para descobrir seu nível de amizade:</p>
+
+      <div class="tier-grid">
+        <button class="tier-btn" data-level="25" data-title="🥉 Cota Cafézinho (R$ 1 a R$ 5)" data-msg="Já garante o pingado na padaria. Valeu pela lembrança, guerreiro!">
+          R$ 1 a R$ 5
+        </button>
+        <button class="tier-btn" data-level="55" data-title="🥈 Cota Coxinha VIP (R$ 10 a R$ 25)" data-msg="Salvou o lanche da tarde com caldo de cana! Amizade renovada por mais 1 ano.">
+          R$ 10 a R$ 25
+        </button>
+        <button class="tier-btn" data-level="100" data-title="🥇 Cota Patrocinador Master (R$ 50+)" data-msg="Entrou direto no Top 3 pessoas favoritas do ano. Se precisar de ajuda pra mudar de casa, tô dentro!">
+          R$ 50+
+        </button>
+        <button class="tier-btn" data-level="75" data-title="🎲 Cota 'Troco da Conta' (Qualquer valor)" data-msg="Abriu o app, viu aqueles R$ 7,43 perdidos e mandou? Isso é atitude de quem tem caráter!">
+          Troco da conta
+        </button>
+      </div>
+
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+
+      <div id="tier-display" class="tier-display">
+        <strong id="tier-title">Selecione uma opção acima</strong>
+        <p id="tier-desc">Descubra o que o seu presente diz sobre a nossa amizade...</p>
+      </div>
+    </section>
+
+    <!-- Botão Fujão -->
+    <section class="card dodge-card">
+      <p id="dodge-prompt" class="muted-text">Pensando em fechar a página sem mandar nada?</p>
+      <div class="dodge-arena" id="dodge-arena">
+        <button id="runaway-btn" class="btn-dodge">❌ Hoje não, tô duro</button>
+      </div>
+    </section>
+
+    <!-- Compartilhar -->
+    <footer class="footer">
+      <button id="share-btn" class="btn-share">📤 Compartilhar link nos grupos</button>
+      <p>Desenvolvido pelo próprio aniversariante • Curitiba/PR 🚀</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
