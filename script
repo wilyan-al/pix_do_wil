@@ -1,207 +1,231 @@
-// ==========================================
-// 1. CONTAGEM REGRESSIVA (05/12/2026)
-// ==========================================
-const birthdayDate = new Date("2026-12-05T00:00:00-03:00").getTime();
+document.addEventListener("DOMContentLoaded", () => {
+  // ==========================================
+  // 1. CONTAGEM REGRESSIVA (05/12/2026)
+  // ==========================================
+  // Nota: No JS os meses vão de 0 a 11 (11 = Dezembro)
+  const birthdayDate = new Date(2026, 11, 5, 0, 0, 0).getTime();
 
-function updateCountdown() {
-  const now = Date.now();
-  const distance = birthdayDate - now;
+  const daysEl = document.getElementById("days");
+  const hoursEl = document.getElementById("hours");
+  const minutesEl = document.getElementById("minutes");
+  const secondsEl = document.getElementById("seconds");
   const countdownEl = document.getElementById("countdown");
 
-  if (distance <= 0) {
-    countdownEl.innerHTML = `
-      <div class="time-box" style="grid-column: span 4; padding: 14px;">
-        <span style="font-size: 1.15rem;">🎉 É HOJE! PARABÉNS PRA MIM! 🎉</span>
-        <small style="margin-top: 4px; display: block;">Já pode mandar o Pix de aniversário!</small>
-      </div>
-    `;
-    return;
+  function updateCountdown() {
+    const now = Date.now();
+    const distance = birthdayDate - now;
+
+    if (distance <= 0) {
+      if (countdownEl) {
+        countdownEl.innerHTML = `
+          <div class="time-box" style="grid-column: span 4; padding: 14px;">
+            <span style="font-size: 1.15rem;">🎉 É HOJE! PARABÉNS PRA MIM! 🎉</span>
+            <small style="margin-top: 4px; display: block;">Já pode mandar o Pix de aniversário!</small>
+          </div>
+        `;
+      }
+      return;
+    }
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    if (daysEl) daysEl.textContent = String(days).padStart(2, "0");
+    if (hoursEl) hoursEl.textContent = String(hours).padStart(2, "0");
+    if (minutesEl) minutesEl.textContent = String(minutes).padStart(2, "0");
+    if (secondsEl) secondsEl.textContent = String(seconds).padStart(2, "0");
   }
 
-  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-  const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-  const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
 
-  document.getElementById("days").textContent = String(days).padStart(2, "0");
-  document.getElementById("hours").textContent = String(hours).padStart(2, "0");
-  document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
-  document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
-}
+  // ==========================================
+  // 2. COPIAR CHAVE PIX + CONFETE
+  // ==========================================
+  const copyBtn = document.getElementById("copy-btn");
+  const copyIcon = document.getElementById("copy-icon");
+  const copyText = document.getElementById("copy-text");
+  const pixKeyEl = document.getElementById("pix-key");
+  const toastMsg = document.getElementById("toast-msg");
 
-setInterval(updateCountdown, 1000);
-updateCountdown();
+  async function copyPixKey() {
+    const pixKeyText = pixKeyEl ? pixKeyEl.textContent.trim() : "";
+    if (!pixKeyText) return;
 
-// ==========================================
-// 2. COPIAR CHAVE PIX + CONFETE
-// ==========================================
-const copyBtn = document.getElementById("copy-btn");
-const copyIcon = document.getElementById("copy-icon");
-const copyText = document.getElementById("copy-text");
-const pixKeyText = document.getElementById("pix-key").textContent.trim();
-const toastMsg = document.getElementById("toast-msg");
-
-async function copyPixKey() {
-  try {
-    await navigator.clipboard.writeText(pixKeyText);
-  } catch {
-    const tempInput = document.createElement("input");
-    tempInput.value = pixKeyText;
-    document.body.appendChild(tempInput);
-    tempInput.select();
-    document.execCommand("copy");
-    document.body.removeChild(tempInput);
-  }
-
-  copyBtn.classList.add("copied");
-  copyIcon.textContent = "✅";
-  copyText.textContent = "Chave Copiada!";
-  toastMsg.classList.add("show");
-  launchConfetti(90);
-
-  setTimeout(() => {
-    copyBtn.classList.remove("copied");
-    copyIcon.textContent = "📋";
-    copyText.textContent = "Copiar Chave Pix";
-  }, 3500);
-}
-
-copyBtn.addEventListener("click", copyPixKey);
-
-// ==========================================
-// 3. SIMULADOR DE CONSIDERAÇÃO
-// ==========================================
-const tierButtons = document.querySelectorAll(".tier-btn");
-const progressFill = document.getElementById("progress-fill");
-const tierTitle = document.getElementById("tier-title");
-const tierDesc = document.getElementById("tier-desc");
-
-tierButtons.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    tierButtons.forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
-
-    const level = btn.getAttribute("data-level");
-    progressFill.style.width = `${level}%`;
-    tierTitle.textContent = btn.getAttribute("data-title");
-    tierDesc.textContent = btn.getAttribute("data-msg");
-  });
-});
-
-// ==========================================
-// 4. BOTÃO FUJÃO COM RENDIÇÃO ENGRAÇADA
-// ==========================================
-const runawayBtn = document.getElementById("runaway-btn");
-const dodgePrompt = document.getElementById("dodge-prompt");
-let dodgeCount = 0;
-
-const funnyDodges = [
-  "❌ Opa, errou o alvo!",
-  "🏃‍♂️ Nem vem com essa!",
-  "😅 Hoje esse botão tá de folga!",
-  "🙈 Não consigo clicar nisso...",
-  "💸 Tenta o botão laranja ali em cima!"
-];
-
-function handleDodge(e) {
-  if (dodgeCount >= 5) return; // Depois de 5 tentativas ele se rende
-  if (e && e.type === "touchstart") e.preventDefault();
-
-  dodgeCount++;
-
-  if (dodgeCount === 5) {
-    runawayBtn.style.transform = "translate(0px, 0px)";
-    runawayBtn.classList.add("surrendered");
-    runawayBtn.textContent = "🤝 Tá bom, manda R$ 1,00 então!";
-    dodgePrompt.textContent = "Cansei de fugir! Clica aí para copiar a chave:";
-    runawayBtn.onclick = copyPixKey;
-    return;
-  }
-
-  const randomX = Math.floor(Math.random() * 170) - 85;
-  const randomY = Math.floor(Math.random() * 44) - 22;
-  runawayBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
-  runawayBtn.textContent = funnyDodges[dodgeCount - 1];
-}
-
-runawayBtn.addEventListener("mouseover", handleDodge);
-runawayBtn.addEventListener("touchstart", handleDodge, { passive: false });
-
-// ==========================================
-// 5. COMPARTILHAR LINK
-// ==========================================
-const shareBtn = document.getElementById("share-btn");
-
-shareBtn.addEventListener("click", async () => {
-  const shareData = {
-    title: "Operação Pix do Wil • 36 Anos",
-    text: "Evite filas no shopping e erros de tamanho! Contribua na vaquinha oficial de aniversário (valor livre):",
-    url: window.location.href
-  };
-
-  if (navigator.share) {
     try {
-      await navigator.share(shareData);
-    } catch {}
-  } else {
-    await navigator.clipboard.writeText(window.location.href);
-    shareBtn.textContent = "✅ Link da página copiado!";
+      await navigator.clipboard.writeText(pixKeyText);
+    } catch {
+      const tempInput = document.createElement("input");
+      tempInput.value = pixKeyText;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand("copy");
+      document.body.removeChild(tempInput);
+    }
+
+    if (copyBtn) {
+      copyBtn.classList.add("copied");
+      if (copyIcon) copyIcon.textContent = "✅";
+      if (copyText) copyText.textContent = "Chave Copiada!";
+    }
+    if (toastMsg) toastMsg.classList.add("show");
+    launchConfetti(90);
+
     setTimeout(() => {
-      shareBtn.textContent = "📤 Compartilhar link nos grupos";
-    }, 2500);
+      if (copyBtn) {
+        copyBtn.classList.remove("copied");
+        if (copyIcon) copyIcon.textContent = "📋";
+        if (copyText) copyText.textContent = "Copiar Chave Pix";
+      }
+    }, 3500);
   }
-});
 
-// ==========================================
-// 6. EFEITO DE CONFETE LEVE EM CANVAS
-// ==========================================
-const canvas = document.getElementById("confetti-canvas");
-const ctx = canvas.getContext("2d");
-let particles = [];
+  if (copyBtn) {
+    copyBtn.addEventListener("click", copyPixKey);
+  }
 
-function resizeCanvas() {
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-}
-window.addEventListener("resize", resizeCanvas);
-resizeCanvas();
+  // ==========================================
+  // 3. SIMULADOR DE CONSIDERAÇÃO
+  // ==========================================
+  const tierButtons = document.querySelectorAll(".tier-btn");
+  const progressFill = document.getElementById("progress-fill");
+  const tierTitle = document.getElementById("tier-title");
+  const tierDesc = document.getElementById("tier-desc");
 
-function launchConfetti(amount = 60) {
-  const colors = ["#ff7300", "#ffcc33", "#22c55e", "#38bdf8", "#ffffff"];
-  for (let i = 0; i < amount; i++) {
-    particles.push({
-      x: Math.random() * canvas.width,
-      y: -10 - Math.random() * 80,
-      size: Math.random() * 6 + 4,
-      color: colors[Math.floor(Math.random() * colors.length)],
-      speedY: Math.random() * 3 + 2,
-      speedX: (Math.random() - 0.5) * 3,
-      rotation: Math.random() * 360,
-      spin: (Math.random() - 0.5) * 8
+  tierButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      tierButtons.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      const level = btn.getAttribute("data-level");
+      if (progressFill) progressFill.style.width = `${level}%`;
+      if (tierTitle) tierTitle.textContent = btn.getAttribute("data-title");
+      if (tierDesc) tierDesc.textContent = btn.getAttribute("data-msg");
+    });
+  });
+
+  // ==========================================
+  // 4. BOTÃO FUJÃO COM RENDIÇÃO ENGRAÇADA
+  // ==========================================
+  const runawayBtn = document.getElementById("runaway-btn");
+  const dodgePrompt = document.getElementById("dodge-prompt");
+  let dodgeCount = 0;
+
+  const funnyDodges = [
+    "❌ Opa, errou o alvo!",
+    "🏃‍♂️ Nem vem com essa!",
+    "😅 Hoje esse botão tá de folga!",
+    "🙈 Não consigo clicar nisso...",
+    "💸 Tenta o botão laranja ali em cima!"
+  ];
+
+  function handleDodge(e) {
+    if (!runawayBtn || dodgeCount >= 5) return;
+    if (e && e.type === "touchstart") e.preventDefault();
+
+    dodgeCount++;
+
+    if (dodgeCount === 5) {
+      runawayBtn.style.transform = "translate(0px, 0px)";
+      runawayBtn.classList.add("surrendered");
+      runawayBtn.textContent = "🤝 Tá bom, manda R$ 1,00 então!";
+      if (dodgePrompt) dodgePrompt.textContent = "Cansei de fugir! Clica aí para copiar a chave:";
+      runawayBtn.onclick = copyPixKey;
+      return;
+    }
+
+    const randomX = Math.floor(Math.random() * 170) - 85;
+    const randomY = Math.floor(Math.random() * 44) - 22;
+    runawayBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+    runawayBtn.textContent = funnyDodges[dodgeCount - 1];
+  }
+
+  if (runawayBtn) {
+    runawayBtn.addEventListener("mouseover", handleDodge);
+    runawayBtn.addEventListener("touchstart", handleDodge, { passive: false });
+  }
+
+  // ==========================================
+  // 5. COMPARTILHAR LINK
+  // ==========================================
+  const shareBtn = document.getElementById("share-btn");
+
+  if (shareBtn) {
+    shareBtn.addEventListener("click", async () => {
+      const shareData = {
+        title: "Operação Pix do Wil • 36 Anos",
+        text: "Evite filas no shopping e erros de tamanho! Contribua na vaquinha oficial de aniversário (valor livre):",
+        url: window.location.href
+      };
+
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+        } catch {}
+      } else {
+        await navigator.clipboard.writeText(window.location.href);
+        shareBtn.textContent = "✅ Link da página copiado!";
+        setTimeout(() => {
+          shareBtn.textContent = "📤 Compartilhar link nos grupos";
+        }, 2500);
+      }
     });
   }
-}
 
-function animateConfetti() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  particles = particles.filter((p) => p.y < canvas.height + 20);
+  // ==========================================
+  // 6. EFEITO DE CONFETE LEVE EM CANVAS
+  // ==========================================
+  const canvas = document.getElementById("confetti-canvas");
+  if (canvas) {
+    const ctx = canvas.getContext("2d");
+    let particles = [];
 
-  for (const p of particles) {
-    p.y += p.speedY;
-    p.x += p.speedX;
-    p.rotation += p.spin;
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
 
-    ctx.save();
-    ctx.translate(p.x, p.y);
-    ctx.rotate((p.rotation * Math.PI) / 180);
-    ctx.fillStyle = p.color;
-    ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
-    ctx.restore();
+    function launchConfetti(amount = 60) {
+      const colors = ["#ff7300", "#ffcc33", "#22c55e", "#38bdf8", "#ffffff"];
+      for (let i = 0; i < amount; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: -10 - Math.random() * 80,
+          size: Math.random() * 6 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          speedY: Math.random() * 3 + 2,
+          speedX: (Math.random() - 0.5) * 3,
+          rotation: Math.random() * 360,
+          spin: (Math.random() - 0.5) * 8
+        });
+      }
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles = particles.filter((p) => p.y < canvas.height + 20);
+
+      for (const p of particles) {
+        p.y += p.speedY;
+        p.x += p.speedX;
+        p.rotation += p.spin;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rotation * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+        ctx.restore();
+      }
+
+      requestAnimationFrame(animateConfetti);
+    }
+
+    animateConfetti();
+    launchConfetti(55);
   }
-
-  requestAnimationFrame(animateConfetti);
-}
-
-animateConfetti();
-// Solta uma chuva leve de boas-vindas ao abrir a página
-window.addEventListener("load", () => launchConfetti(55));
+});
