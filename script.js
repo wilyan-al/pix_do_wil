@@ -1,8 +1,64 @@
 document.addEventListener("DOMContentLoaded", () => {
   // ==========================================
-  // 1. CONTAGEM REGRESSIVA (05/12/2026)
+  // 1. CONFETE EM CANVAS
   // ==========================================
-  // Nota: No JS os meses vão de 0 a 11 (11 = Dezembro)
+  const canvas = document.getElementById("confetti-canvas");
+  const ctx = canvas ? canvas.getContext("2d") : null;
+  let particles = [];
+
+  function resizeCanvas() {
+    if (!canvas) return;
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+
+  function launchConfetti(amount = 60) {
+    if (!canvas || !ctx) return;
+    const colors = ["#ff7300", "#ffcc33", "#22c55e", "#38bdf8", "#ffffff"];
+    for (let i = 0; i < amount; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: -10 - Math.random() * 80,
+        size: Math.random() * 6 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        speedY: Math.random() * 3 + 2,
+        speedX: (Math.random() - 0.5) * 3,
+        rotation: Math.random() * 360,
+        spin: (Math.random() - 0.5) * 8
+      });
+    }
+  }
+
+  function animateConfetti() {
+    if (!canvas || !ctx) return;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles = particles.filter((p) => p.y < canvas.height + 20);
+
+    for (const p of particles) {
+      p.y += p.speedY;
+      p.x += p.speedX;
+      p.rotation += p.spin;
+
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate((p.rotation * Math.PI) / 180);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+      ctx.restore();
+    }
+    requestAnimationFrame(animateConfetti);
+  }
+
+  if (canvas && ctx) {
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+    animateConfetti();
+    launchConfetti(55);
+  }
+
+  // ==========================================
+  // 2. CONTAGEM REGRESSIVA (05/12/2026)
+  // ==========================================
   const birthdayDate = new Date(2026, 11, 5, 0, 0, 0).getTime();
 
   const daysEl = document.getElementById("days");
@@ -42,7 +98,7 @@ document.addEventListener("DOMContentLoaded", () => {
   setInterval(updateCountdown, 1000);
 
   // ==========================================
-  // 2. COPIAR CHAVE PIX + CONFETE
+  // 3. COPIAR CHAVE PIX
   // ==========================================
   const copyBtn = document.getElementById("copy-btn");
   const copyIcon = document.getElementById("copy-icon");
@@ -87,7 +143,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ==========================================
-  // 3. SIMULADOR DE CONSIDERAÇÃO
+  // 4. SIMULADOR DE CONSIDERAÇÃO
   // ==========================================
   const tierButtons = document.querySelectorAll(".tier-btn");
   const progressFill = document.getElementById("progress-fill");
@@ -99,15 +155,14 @@ document.addEventListener("DOMContentLoaded", () => {
       tierButtons.forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
 
-      const level = btn.getAttribute("data-level");
-      if (progressFill) progressFill.style.width = `${level}%`;
+      if (progressFill) progressFill.style.width = `${btn.getAttribute("data-level")}%`;
       if (tierTitle) tierTitle.textContent = btn.getAttribute("data-title");
       if (tierDesc) tierDesc.textContent = btn.getAttribute("data-msg");
     });
   });
 
   // ==========================================
-  // 4. BOTÃO FUJÃO COM RENDIÇÃO ENGRAÇADA
+  // 5. BOTÃO FUJÃO
   // ==========================================
   const runawayBtn = document.getElementById("runaway-btn");
   const dodgePrompt = document.getElementById("dodge-prompt");
@@ -148,7 +203,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ==========================================
-  // 5. COMPARTILHAR LINK
+  // 6. COMPARTILHAR LINK
   // ==========================================
   const shareBtn = document.getElementById("share-btn");
 
@@ -172,60 +227,5 @@ document.addEventListener("DOMContentLoaded", () => {
         }, 2500);
       }
     });
-  }
-
-  // ==========================================
-  // 6. EFEITO DE CONFETE LEVE EM CANVAS
-  // ==========================================
-  const canvas = document.getElementById("confetti-canvas");
-  if (canvas) {
-    const ctx = canvas.getContext("2d");
-    let particles = [];
-
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-    window.addEventListener("resize", resizeCanvas);
-    resizeCanvas();
-
-    function launchConfetti(amount = 60) {
-      const colors = ["#ff7300", "#ffcc33", "#22c55e", "#38bdf8", "#ffffff"];
-      for (let i = 0; i < amount; i++) {
-        particles.push({
-          x: Math.random() * canvas.width,
-          y: -10 - Math.random() * 80,
-          size: Math.random() * 6 + 4,
-          color: colors[Math.floor(Math.random() * colors.length)],
-          speedY: Math.random() * 3 + 2,
-          speedX: (Math.random() - 0.5) * 3,
-          rotation: Math.random() * 360,
-          spin: (Math.random() - 0.5) * 8
-        });
-      }
-    }
-
-    function animateConfetti() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      particles = particles.filter((p) => p.y < canvas.height + 20);
-
-      for (const p of particles) {
-        p.y += p.speedY;
-        p.x += p.speedX;
-        p.rotation += p.spin;
-
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.rotate((p.rotation * Math.PI) / 180);
-        ctx.fillStyle = p.color;
-        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
-        ctx.restore();
-      }
-
-      requestAnimationFrame(animateConfetti);
-    }
-
-    animateConfetti();
-    launchConfetti(55);
   }
 });
