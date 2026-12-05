@@ -17,7 +17,6 @@ body {
   overflow: hidden;
 }
 
-/* Tela 9:16 moderna com cantos arredondados e brilho */
 .game-shell {
   position: relative;
   width: 100vw;
@@ -42,7 +41,6 @@ body {
   }
 }
 
-/* HUD Superior translúcido */
 .hud {
   position: absolute;
   top: 14px;
@@ -94,11 +92,11 @@ canvas {
   touch-action: none;
 }
 
-/* Overlays com sua foto grande ao fundo */
+/* Overlays com foto.png de fundo */
 .overlay {
   position: absolute;
   inset: 0;
-  background-image: linear-gradient(to bottom, rgba(10, 8, 20, 0.35), rgba(8, 6, 16, 0.94)), url('foto.jpg');
+  background-image: linear-gradient(to bottom, rgba(10, 8, 20, 0.35), rgba(8, 6, 16, 0.94)), url('foto.png');
   background-size: cover;
   background-position: center top;
   display: flex;
