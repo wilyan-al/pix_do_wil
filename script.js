@@ -269,7 +269,7 @@ function drawVigilanteRunner(x, groundY) {
 // ==========================================
 function spawnTarget() {
   const isBad = Math.random() < 0.30;
-  const emojisGood = ["🎂", "🍻", "🎁"];
+  const emojisGood = ["🎂", "🥤", "🎁"];
   const emoji = isBad ? "📄" : emojisGood[Math.floor(Math.random() * emojisGood.length)];
 
   targets.push({
