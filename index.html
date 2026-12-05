@@ -1,108 +1,68 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Operação Pix do Wil • 36 Anos</title>
-  <meta name="description" content="Evite filas no shopping e erros de tamanho. Mande o seu presente via Pix (valor 100% livre)!" />
-  <meta property="og:title" content="🎂 Operação Pix do Wil • 36 Anos" />
-  <meta property="og:description" content="A vaquinha oficial do meu aniversário. Valor livre, zero burocracia e amizade garantida!" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>🔥 Operação Aniversário • Wil</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <canvas id="confetti-canvas"></canvas>
-  <div class="ambient-glow glow-1"></div>
-  <div class="ambient-glow glow-2"></div>
 
-  <main class="container">
-    <header class="card hero-card">
-      <div class="pill-badge">🎂 EDIÇÃO DE COLECIONADOR • 36 ANOS</div>
-      <h1>Operação <span>Pix do Wil</span></h1>
-      <p class="lead">
-        Para poupar você de pegar fila no shopping, gastar gasolina e errar o tamanho da minha camiseta, 
-        abri oficialmente a central de presentes. <strong>Valor 100% livre!</strong>
-      </p>
+  <div class="game-shell" id="container">
+    <!-- HUD FLUTUANTE -->
+    <div class="hud">
+      <div class="hud-top">
+        <span id="hudDist">🔥 Patrulha: 0m</span>
+        <span id="hudScore">Alvos: 0/12</span>
+      </div>
+      <div class="bar-wrap">
+        <div class="bar-fill" id="progressBar"></div>
+      </div>
+    </div>
 
-      <div class="countdown-wrapper">
-        <span class="section-mini-label">⏳ CONTAGEM REGRESSIVA PARA 05/12</span>
-        <div id="countdown" class="countdown-grid">
-          <div class="time-box"><span id="days">00</span><small>Dias</small></div>
-          <div class="time-box"><span id="hours">00</span><small>Horas</small></div>
-          <div class="time-box"><span id="minutes">00</span><small>Min</small></div>
-          <div class="time-box"><span id="seconds">00</span><small>Seg</small></div>
+    <canvas id="gameCanvas" width="360" height="640"></canvas>
+
+    <!-- TELA INICIAL -->
+    <div class="overlay" id="startScreen">
+      <div class="glass-card">
+        <div class="avatar-ring">
+          <img src="foto.jpg" alt="Wilyan">
+        </div>
+        <h1>Hoje é meu Aniversário! 🎂</h1>
+        <p>Ajude o Vigilante Wil na patrulha noturna para liberar o presente.</p>
+        <div class="rules-pill">
+          <div>👆 <b>Toque ou clique</b> na tela para atirar</div>
+          <div style="color:#4ade80;">✅ Acerte: 🎂 Bolo • 🍻 Chopp • 🎁</div>
+          <div style="color:#f87171;">❌ Evite atirar: 📄 Boleto (-1 pt)</div>
+        </div>
+        <button class="btn btn-orange" onclick="startGame()">▶ Jogar Patrulha</button>
+        <button class="btn btn-skip" onclick="skipToPix()">⏩ Sem tempo? Ir direto pro Pix</button>
+      </div>
+    </div>
+
+    <!-- TELA FINAL (BOTÃO FUJÃO + PIX) -->
+    <div class="overlay" id="endScreen" style="display:none;">
+      <div class="glass-card">
+        <div class="avatar-ring">
+          <img src="foto.jpg" alt="Wilyan">
+        </div>
+        <h1 id="endTitle">Missão Cumprida! 🏆</h1>
+        <p id="endMsg">Patrulha concluída com sucesso! Vai mandar aquele Pix de aniversário?</p>
+        
+        <div id="choiceArea">
+          <button class="btn btn-green" onclick="showPix()">💸 Sim, mandar Pix!</button>
+          <button class="btn btn-red" id="btnNo" onmouseover="dodgeButton()" ontouchstart="dodgeButton()" onclick="dodgeButton()">😢 Hoje não</button>
+        </div>
+
+        <div class="pix-box" id="pixArea">
+          <div style="font-size:11px; color:#4ade80; font-weight:700;">CHAVE PIX (E-MAIL):</div>
+          <div class="pix-key" id="pixKeyText">wilyan.al@hotmail.com</div>
+          <button class="btn btn-orange" id="btnCopy" onclick="copyPix()">📋 Copiar Chave Pix</button>
         </div>
       </div>
-    </header>
-
-    <section class="card pix-card">
-      <div class="card-header">
-        <h2>💸 Transferência da Alegria</h2>
-        <span class="tag-free">Valor Livre</span>
-      </div>
-      <p class="muted-text">
-        Mande o que o seu coração (e o limite do banco) permitir. Qualquer quantia já evita que eu te julgue em silêncio.
-      </p>
-
-      <div class="pix-box">
-        <div class="pix-info">
-          <span class="pix-type">CHAVE PIX (E-MAIL)</span>
-          <code id="pix-key">wilyan.al@hotmail.com</code>
-        </div>
-        <button id="copy-btn" class="btn-primary">
-          <span id="copy-icon">📋</span>
-          <span id="copy-text">Copiar Chave Pix</span>
-        </button>
-      </div>
-
-      <div id="toast-msg" class="toast-msg" aria-live="polite">
-        ✅ Chave copiada! Agora abre o app do banco e faz a boa!
-      </div>
-    </section>
-
-    <section class="card meter-card">
-      <h2>📊 Simulador de Consideração</h2>
-      <p class="muted-text">O valor no Pix é livre, mas clique abaixo para descobrir seu nível de amizade:</p>
-
-      <div class="tier-grid">
-        <button class="tier-btn" data-level="25" data-title="🥉 Cota Cafézinho (R$ 1 a R$ 5)" data-msg="Já garante o pingado na padaria. Valeu pela lembrança, guerreiro!">
-          R$ 1 a R$ 5
-        </button>
-        <button class="tier-btn" data-level="55" data-title="🥈 Cota Coxinha VIP (R$ 10 a R$ 25)" data-msg="Salvou o lanche da tarde com caldo de cana! Amizade renovada por mais 1 ano.">
-          R$ 10 a R$ 25
-        </button>
-        <button class="tier-btn" data-level="100" data-title="🥇 Cota Patrocinador Master (R$ 50+)" data-msg="Entrou direto no Top 3 pessoas favoritas do ano. Se precisar de ajuda pra mudar de casa, tô dentro!">
-          R$ 50+
-        </button>
-        <button class="tier-btn" data-level="75" data-title="🎲 Cota 'Troco da Conta' (Qualquer valor)" data-msg="Abriu o app, viu aqueles R$ 7,43 perdidos e mandou? Isso é atitude de quem tem caráter!">
-          Troco da conta
-        </button>
-      </div>
-
-      <div class="progress-track">
-        <div id="progress-fill" class="progress-fill"></div>
-      </div>
-
-      <div id="tier-display" class="tier-display">
-        <strong id="tier-title">Selecione uma opção acima</strong>
-        <p id="tier-desc">Descubra o que o seu presente diz sobre a nossa amizade...</p>
-      </div>
-    </section>
-
-    <section class="card dodge-card">
-      <p id="dodge-prompt" class="muted-text">Pensando em fechar a página sem mandar nada?</p>
-      <div class="dodge-arena" id="dodge-arena">
-        <button id="runaway-btn" class="btn-dodge">❌ Hoje não, tô duro</button>
-      </div>
-    </section>
-
-    <footer class="footer">
-      <button id="share-btn" class="btn-share">📤 Compartilhar link nos grupos</button>
-      <p>Desenvolvido pelo próprio aniversariante • Curitiba/PR 🚀</p>
-    </footer>
-  </main>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>
